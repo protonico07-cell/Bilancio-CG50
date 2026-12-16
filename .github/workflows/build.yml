@@ -1,0 +1,36 @@
+name: Build Bilancio.g3a
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-g3a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake git python3 python3-pip libpng-dev libusb-1.0-0-dev pkg-config build-essential curl
+
+      - name: Install GiteaPC & fxSDK (gint + sh-elf-gcc)
+        run: |
+          pip3 install --user giteapc
+          export PATH="$HOME/.local/bin:$PATH"
+          giteapc install Lephenixnoir/fxsdk
+          giteapc install Lephenixnoir/sh-elf-binutils Lephenixnoir/sh-elf-gcc
+          giteapc install Vhex-Kernel-Core/fxlibc Lephenixnoir/libprof Lephenixnoir/gint
+
+      - name: Build Bilancio.g3a
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          fxsdk build-cg
+
+      - name: Upload Bilancio.g3a artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bilancio-g3a
+          path: build-cg/Bilancio.g3a
