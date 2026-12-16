@@ -22,7 +22,7 @@ jobs:
           printf "\n" | bash /tmp/giteapc-install.sh
           export PATH="$HOME/.local/bin:$PATH"
           yes | giteapc install Lephenixnoir/fxsdk Lephenixnoir/sh-elf-binutils Lephenixnoir/sh-elf-gcc
-          yes | giteapc install Lephenixnoir/OpenLibm Vhex-Kernel-Core/fxlibc Lephenixnoir/libprof Lephenixnoir/gint
+          yes | giteapc install Lephenixnoir/OpenLibm Vhex-Kernel-Core/fxlibc Lephenixnoir/gint
 
       - name: Build Bilancio.g3a
         run: |
